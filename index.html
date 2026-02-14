@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti ❤️</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#000;
+color:white;
+padding:40px;
+overflow:hidden;
+}
+
+/* estrellas */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:radial-gradient(white 1px, transparent 1px);
+background-size:40px 40px;
+opacity:0.2;
+animation:moverEstrellas 40s linear infinite;
+z-index:-1;
+}
+
+@keyframes moverEstrellas{
+from{transform:translateY(0);}
+to{transform:translateY(1000px);}
+}
+
+button{
+padding:12px 20px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:red;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+.oculto{
+display:none;
+}
+
+.corazon{
+font-size:30px;
+animation:latido 1s infinite;
+}
+
+@keyframes latido{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+#sorpresa{
+margin-top:30px;
+font-size:22px;
+color:#ffb3b3;
+}
+
+#sanvalentin{
+margin-top:20px;
+font-size:26px;
+color:#ff4d6d;
+font-weight:bold;
+}
+
+#mensajeExtra{
+margin-top:20px;
+font-size:22px;
+color:#ff99aa;
+}
+
+.corazonFlotante{
+position:fixed;
+color:red;
+font-size:24px;
+animation:subir 4s linear forwards;
+}
+
+@keyframes subir{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-600px);opacity:0;}
+}
+
+/* FOTO ANIMADA */
+#contenedorFoto img{
+width:260px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 0 20px red;
+animation:aparecerFoto 1s ease;
+}
+
+@keyframes aparecerFoto{
+from{transform:scale(0.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Hola ratoncito 🐭❤️</h1>
+<p>Tengo algo especial para ti...</p>
+
+<button onclick="iniciar()">Entrar</button>
+
+<div id="contenido" class="oculto">
+
+<h2 class="corazon">❤️ ❤️ ❤️</h2>
+
+<p id="mensaje"></p>
+<p id="sanvalentin"></p>
+<p id="mensajeExtra"></p>
+
+<h3 id="instruccion" class="oculto">
+Ahora presiona cualquier tecla… ⌨️❤️
+</h3>
+
+<p id="sorpresa"></p>
+
+<button onclick="mostrarFoto()">Ver nuestra foto 📸❤️</button>
+
+<div id="contenedorFoto" class="oculto">
+<img src="nosotros.jpg">
+</div>
+
+</div>
+
+<audio id="audio" src="quierocasarmecontigo.mp3"></audio>
+
+<script>
+
+let texto="Mi vida eres todo para mi, decir te amo queda muy corto para expresar lo que realmente siento por ti, te amo demasiado, en los días buenos y en los días malos. En esta vida te elijo a ti y si hubiera otra más te seguiría eligiendo, porque eres una persona genial, increíble y sobre todo la que yo amo.";
+
+let i=0;
+let terminado=false;
+
+let mensajesTeclas=[
+"Eres mi lugar seguro ❤️",
+"Gracias por estar conmigo siempre 🫂",
+"Contigo todo es más bonito ✨",
+"Eres mi felicidad diaria 🐭❤️",
+"Te extraño mucho pero te siento cerca 💕"
+];
+
+function iniciar(){
+
+document.getElementById("contenido").style.display="block";
+
+let musica=document.getElementById("audio");
+musica.volume=0.4;
+musica.play();
+
+escribir();
+}
+
+function escribir(){
+
+if(i<texto.length){
+
+document.getElementById("mensaje").innerHTML+=texto.charAt(i);
+i++;
+
+setTimeout(escribir,50);
+
+}else{
+
+terminado=true;
+
+document.getElementById("sanvalentin").innerText="💖 Feliz San Valentín mi vida 💖";
+
+document.getElementById("mensajeExtra").innerText=
+"Quiero verte ven, te extraño demasiado, necesito verte en este día tan especial… ❤️";
+
+document.getElementById("instruccion").style.display="block";
+
+lluviaCorazones();
+
+}
+
+}
+
+function lluviaCorazones(){
+
+for(let j=0;j<20;j++){
+
+let corazon=document.createElement("div");
+corazon.innerHTML="❤️";
+corazon.className="corazonFlotante";
+corazon.style.left=Math.random()*100+"%";
+corazon.style.top="100%";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{corazon.remove();},4000);
+
+}
+
+}
+
+document.addEventListener("keydown",function(){
+
+if(terminado){
+
+let random=Math.floor(Math.random()*mensajesTeclas.length);
+document.getElementById("sorpresa").innerText=mensajesTeclas[random];
+
+}
+
+});
+
+function mostrarFoto(){
+
+document.getElementById("contenedorFoto").style.display="block";
+lluviaCorazones();
+
+}
+
+</script>
+
+</body>
+</html>
